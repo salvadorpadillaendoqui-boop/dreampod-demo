@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D"><title>DreamPod · App demo</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>
+ .scr{display:none}.scr.on{display:block}
+ #sueno{position:fixed;inset:0;z-index:5;background:#000;color:#F6F5F1;display:none;padding:28px 20px;transition:background 4s ease}
+ #sueno.on{display:block}#sueno.luz{background:linear-gradient(180deg,#3b2a12,#b4661a)}
+ #sueno .wrap{max-width:520px;margin:0 auto;text-align:center}
+ .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mist);margin-top:8px}
+ .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+</style></head>
+<body><main>
+  <a class="back" href="../">← Inicio</a>
+  <div class="demo"><b>Demo:</b> no se cobra ni se guardan datos personales. Tu reserva vive solo en este celular.</div>
+
+  <!-- 1 · cupo en vivo -->
+  <section id="s-inicio" class="scr on">
+    <h1>DreamPod · Campus piloto</h1>
+    <p class="note">Sucursal de demostración · acceso con correo institucional en la versión real</p>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Cupo en vivo</h2><span id="libres" class="badge"></span></div>
+      <div class="pods" id="pods" style="margin-top:12px"></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>Libre</span><span><i style="background:var(--bad)"></i>Ocupada</span><span><i style="background:#9b8cff"></i>En limpieza (5 min)</span></div>
+    </div>
+    <button class="btn" id="b-reservar">Reservar una siesta</button>
+    <div id="espera" class="card hidden">
+      <b>Está lleno en este momento.</b>
+      <p class="note">En hora pico todos salen al mismo tiempo. Entra a la lista y te avisamos cuando una cápsula quede limpia.</p>
+      <button class="btn" id="b-lista">Avísame cuando se libere</button>
+    </div>
+    <div id="enlista" class="card hidden"><b>Estás en la lista de espera · lugar 1</b><p class="note">Te avisamos aquí en cuanto se libere y se limpie una cápsula.</p></div>
+    <div id="aviso" class="card hidden" style="border:2px solid var(--ok)"><b>¡Se liberó una cápsula!</b><p class="note">Apártala en los próximos 10 minutos.</p><button class="btn" id="b-apartar">Apartarla</button></div>
+    <button class="btn sec" id="b-lleno">Simular hora pico (todo lleno)</button>
+  </section>
+
+  <!-- 2 · duración -->
+  <section id="s-duracion" class="scr">
+    <h1>¿Cuánto quieres dormir?</h1>
+    <div class="row">
+      <button class="opt" data-min="15"><small>SIESTA CORTA</small><b>15 min</b><small>Recomendada: despiertas sin pesadez</small></button>
+      <button class="opt" data-min="30"><small>SIESTA COMPLETA</small><b>30 min</b><small>Para cuando vienes muy cansado</small></button>
+    </div>
+    <p class="note">Cada bloque incluye <b>5 min de limpieza</b> (sábanas y luz UV-C) antes de la siguiente persona. No ofrecemos más de 30 min: después se entra en sueño profundo y se puede despertar con pesadez. (En el piloto se probará también 1 h.)</p>
+    <button class="btn" id="b-confirmar" disabled>Confirmar reserva</button>
+    <button class="btn sec" data-go="s-inicio">Regresar</button>
+  </section>
+
+  <!-- 3 · código -->
+  <section id="s-codigo" class="scr">
+    <h1>Tu cápsula está lista</h1>
+    <div class="card" style="text-align:center"><img id="qr" alt="Código QR de entrada" style="width:220px;background:#fff;border-radius:12px;padding:10px"><div class="code" id="code" style="margin-top:10px"></div>
+      <p class="note">Muéstralo en recepción. <b>NFC:</b> próximamente (entrada sin QR, como pidió nuestro experto en sistemas).</p></div>
+    <div class="card"><b id="resumen"></b><p class="note">Cancela gratis hasta 10 min antes. Si no llegas en 10 min, la cápsula se libera.</p></div>
+    <button class="btn" id="b-entrar">Ya estoy en la cápsula</button>
+    <button class="btn sec" id="b-borrar">Borrar mi reserva</button>
+  </section>
+
+  <!-- 5 · después -->
+  <section id="s-fin" class="scr">
+    <h1>Gracias por descansar</h1>
+    <div class="card"><b>La cápsula entra a limpieza (5 min).</b><p class="note">Recepción no puede liberarla hasta completar la lista: cambio de sábanas, superficies y luz UV-C.</p></div>
+    <a class="btn" href="../encuesta/">Contestar la encuesta (1 min)</a>
+    <button class="btn sec" id="b-otra">Volver al inicio</button>
+  </section>
+</main>
+
+<!-- 4 · siesta (pantalla completa) -->
+<div id="sueno"><div class="wrap">
+  <p class="note" style="margin-top:30px">Descansa, nosotros te despertamos</p>
+  <div class="timer" id="t">00:00</div>
+  <p class="note">Modo demo ×30 · la luz sube 2 min antes del final</p>
+  <div id="despierta" class="hidden"><h1>Hora de despertar</h1><p>Estírate con calma. Tu siguiente paso te espera.</p><button class="btn" id="b-desperte">Ya desperté</button></div>
+  <button class="btn sec" id="b-terminar">Terminar antes</button>
+</div></div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var CODES=['FTMAQB','SPVRGY','AKM8TC','LUZ4DP','NAP7RE','DREAMQ'];
+  var N=4, estado=['libre','ocupada','libre','limpieza'], lleno=false, mins=0, timer=null, ctx=null;
+  var store={ get:function(){ try{return JSON.parse(localStorage.getItem('dp_reserva')||'null')}catch(e){return null} }, set:function(v){ try{localStorage.setItem('dp_reserva',JSON.stringify(v))}catch(e){} }, del:function(){ try{localStorage.removeItem('dp_reserva')}catch(e){} } };
+  function go(id){ document.querySelectorAll('.scr').forEach(function(s){s.classList.toggle('on',s.id===id)}); scrollTo(0,0); }
+  document.querySelectorAll('[data-go]').forEach(function(b){ b.onclick=function(){ go(b.dataset.go) } });
+  function pinta(){
+    var libres=estado.filter(function(e){return e==='libre'}).length;
+    $('pods').innerHTML=estado.map(function(e,i){return '<div class="pod '+e+'">'+String(i+1).padStart(2,'0')+'</div>'}).join('');
+    $('libres').textContent=libres+' de '+N+' libres ahora';
+    $('b-reservar').disabled=libres===0; $('espera').classList.toggle('hidden',libres>0||!$('enlista').classList.contains('hidden')||!$('aviso').classList.contains('hidden'));
+  }
+  // cupo simulado: cambia solo cada 4 s
+  setInterval(function(){ if(lleno) return; var i=Math.floor(Math.random()*N); estado[i]= estado[i]==='ocupada'?'limpieza': estado[i]==='limpieza'?'libre':'ocupada'; if(estado.indexOf('libre')<0) estado[0]='libre'; pinta(); },4000);
+  pinta();
+  $('b-lleno').onclick=function(){ lleno=true; estado=['ocupada','ocupada','limpieza','ocupada']; pinta(); };
+  $('b-lista').onclick=function(){ $('espera').classList.add('hidden'); $('enlista').classList.remove('hidden'); setTimeout(function(){ estado[2]='libre'; $('enlista').classList.add('hidden'); $('aviso').classList.remove('hidden'); pinta(); $('espera').classList.add('hidden'); },6000); };
+  $('b-apartar').onclick=function(){ $('aviso').classList.add('hidden'); lleno=false; go('s-duracion'); };
+  $('b-reservar').onclick=function(){ go('s-duracion'); };
+  document.querySelectorAll('.opt').forEach(function(o){ o.onclick=function(){ document.querySelectorAll('.opt').forEach(function(x){x.classList.remove('sel')}); o.classList.add('sel'); mins=+o.dataset.min; $('b-confirmar').disabled=false; } });
+  $('b-confirmar').onclick=function(){
+    var pod=estado.indexOf('libre'); if(pod<0) pod=0; estado[pod]='ocupada'; pinta();
+    var r={ code:CODES[Math.floor(Math.random()*CODES.length)], min:mins, pod:pod+1, t:Date.now() }; store.set(r); muestra(r);
+  };
+  function muestra(r){ $('code').textContent=r.code; $('qr').src='qr/'+r.code+'.svg'; $('resumen').textContent='Cápsula '+String(r.pod).padStart(2,'0')+' · siesta de '+r.min+' min + 5 de limpieza'; go('s-codigo'); }
+  $('b-borrar').onclick=function(){ store.del(); go('s-inicio'); };
+  $('b-entrar').onclick=function(){ var r=store.get()||{min:mins||15}; empieza(r.min); };
+  function alarma(){ try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); var now=ctx.currentTime; [0,.5,1,1.5].forEach(function(d,i){ var o=ctx.createOscillator(),g=ctx.createGain(); o.frequency.value=[660,880,660,990][i]; g.gain.setValueAtTime(0,now+d); g.gain.linearRampToValueAtTime(.2,now+d+.05); g.gain.exponentialRampToValueAtTime(.001,now+d+.45); o.connect(g); g.connect(ctx.destination); o.start(now+d); o.stop(now+d+.5); }); }catch(e){} if(navigator.vibrate) navigator.vibrate([200,100,200]); }
+  function empieza(m){
+    var s=$('sueno'); s.classList.add('on'); s.classList.remove('luz'); $('despierta').classList.add('hidden'); $('b-terminar').classList.remove('hidden');
+    var resta=m*60; // segundos reales de la siesta; el demo corre ×30
+    clearInterval(timer);
+    function tick(){ var mm=Math.floor(resta/60), ss=resta%60; $('t').textContent=String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0'); if(resta<=120) s.classList.add('luz'); if(resta<=0){ clearInterval(timer); alarma(); $('despierta').classList.remove('hidden'); $('b-terminar').classList.add('hidden'); } resta-=30; if(resta<0&&resta>-30) resta=0; }
+    tick(); timer=setInterval(tick,1000);
+  }
+  function fin(){ clearInterval(timer); $('sueno').classList.remove('on'); store.del(); var r=estado.indexOf('ocupada'); if(r>=0) estado[r]='limpieza'; pinta(); go('s-fin'); }
+  $('b-desperte').onclick=fin; $('b-terminar').onclick=fin;
+  $('b-otra').onclick=function(){ go('s-inicio'); };
+  var prev=store.get(); if(prev) muestra(prev);
+})();
+</script></body></html>
