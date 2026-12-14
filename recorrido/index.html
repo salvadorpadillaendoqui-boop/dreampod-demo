@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14213D"><title>DreamPod · Recorrido 3D</title>
+<link rel="stylesheet" href="../assets/estilo.css">
+<style>#bar{height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0}#bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .3s}</style></head>
+<body><main>
+  <a class="back" href="../">← Inicio</a>
+  <h1>Recorrido 3D</h1>
+  <div id="load">
+    <p class="note">Cargando el modelo (unos 7 MB). Usa un dedo para girar, dos para acercar, y el botón ☀️/🌙 para cambiar entre día y noche.</p>
+    <div id="bar"><i></i></div><p class="note" id="pct">0 %</p>
+  </div>
+  <div id="sinwebgl" class="hidden">
+    <div class="demo">Tu navegador no muestra 3D. Aquí están los renders del espacio:</div>
+    <img class="render" src="../assets/fachada_dia.jpg" alt="Fachada de día"><img class="render" src="../assets/fachada_noche.jpg" alt="Fachada de noche">
+    <img class="render" src="../assets/zona_silencio.jpg" alt="Zona de silencio"><img class="render" src="../assets/capsula.jpg" alt="Cápsula individual">
+  </div>
+</main>
+<script>
+(function(){
+  var ok=false; try{ var c=document.createElement('canvas'); ok=!!(window.WebGLRenderingContext&&(c.getContext('webgl2')||c.getContext('webgl'))); }catch(e){}
+  if(!ok){ document.getElementById('load').classList.add('hidden'); document.getElementById('sinwebgl').classList.remove('hidden'); return; }
+  // descarga con barra de progreso y luego abre el 3D (queda en caché del navegador)
+  var x=new XMLHttpRequest(); x.open('GET','3d.html'); x.responseType='blob';
+  x.onprogress=function(e){ var t=e.total||7300000; var p=Math.min(99,Math.round(e.loaded/t*100)); document.querySelector('#bar i').style.width=p+'%'; document.getElementById('pct').textContent=p+' %'; };
+  x.onload=function(){ location.replace('3d.html'); };
+  x.onerror=function(){ document.getElementById('load').classList.add('hidden'); document.getElementById('sinwebgl').classList.remove('hidden'); };
+  x.send();
+})();
+</script></body></html>
