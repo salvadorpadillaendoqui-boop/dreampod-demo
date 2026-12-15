@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DreamPod · Presentación (versión pública)</title>
+<style>@font-face{font-family:'Space Grotesk';font-weight:700;src:url(assets/fonts/space-grotesk-700.woff2) format('woff2')}
+@font-face{font-family:'Inter';font-weight:100 900;src:url(assets/fonts/inter-var.woff2) format('woff2')}
+:root{--navy:#14213D;--mid:#1C2F57;--amber:#F2A93B;--blue:#1F4E9E;--paper:#F6F5F1;--mist:#C9D2E0;--ink:#0B1428}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{width:1920px;height:1080px;position:relative;transform-origin:center center;overflow:hidden;background:var(--navy)}
+.slide{position:absolute;inset:0;padding:96px 120px 90px;display:none;color:var(--paper);overflow:hidden}
+.slide.active{display:block;animation:enter .5s ease-out both}
+@keyframes enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.notes{display:none}
+/* --- luz: noche → amanecer → día --- */
+.slide[data-light=night]{background:radial-gradient(1200px 500px at 80% -10%,#1C2F57 0%,transparent 70%),linear-gradient(180deg,var(--ink),var(--navy))}
+.slide[data-light=predawn]{background:radial-gradient(1400px 380px at 50% 112%,rgba(242,169,59,.28),transparent 70%),linear-gradient(180deg,var(--navy),var(--mid) 70%,#2a3766)}
+.slide[data-light=dawn]{background:radial-gradient(1500px 520px at 50% 115%,rgba(242,169,59,.5),transparent 70%),linear-gradient(180deg,var(--mid),var(--blue) 85%)}
+.slide[data-light=day]{background:radial-gradient(900px 900px at 92% 8%,rgba(242,169,59,.55),transparent 60%),linear-gradient(180deg,#FBE6BE,var(--paper) 60%);color:var(--navy)}
+.slide[data-light=paper]{background:var(--paper);color:var(--navy);padding:70px 110px 80px}
+h1,h2,h3{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:76px;line-height:1.05;margin-bottom:48px;max-width:1500px}
+h3{font-size:44px}
+.t{font-size:36px;line-height:1.25;margin:0}
+.src{font-size:28px;color:var(--mist);margin:10px 0 0}
+.slide[data-light=day] .src{color:#4b5568}
+.src.abs{position:absolute;left:120px;bottom:52px}
+b{font-weight:700}
+/* s1 */
+.clockwrap{position:absolute;inset:0;display:grid;place-items:center;background:#000;transition:opacity 1.6s ease}
+.clock{font-family:'Space Grotesk';font-size:260px;color:#e9e9e9;letter-spacing:.02em}
+.clock span{font-size:110px;color:#9aa3b2}
+.ring{position:absolute;width:900px;height:900px;border-radius:50%;box-shadow:0 0 0 0 rgba(242,169,59,0);transition:box-shadow 1s}
+#s1.step1 .ring{box-shadow:0 0 220px 40px rgba(242,169,59,.35)}
+.dawnq{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(1400px 800px at 50% 120%,#F2A93B,#d98a1c 60%,#b4661a);opacity:0;transition:opacity 1.8s ease}
+.huge{font-size:120px;color:var(--navy);text-align:center;max-width:1500px}
+#s1.step2 .clockwrap{opacity:0}#s1.step2 .dawnq{opacity:1}
+/* s2 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:110px;margin-top:40px}
+.num{font-family:'Space Grotesk';font-size:230px;line-height:1;color:var(--amber)}
+.w6{max-width:600px;font-size:44px;margin-top:20px}
+/* s3 */
+.row3{display:grid;grid-template-columns:1100px 1fr;gap:60px;align-items:center}
+.chart{width:1100px;height:560px}
+.chart .bar.low{fill:var(--amber)}.chart .bar.ok{fill:#6b7a99}
+.chart .val{fill:var(--paper);font:700 32px Inter;text-anchor:middle}
+.chart .lab{fill:var(--mist);font:30px Inter;text-anchor:middle}
+.chart .ref{stroke:#ff8a7a;stroke-width:4;stroke-dasharray:14 10}.chart .refl{fill:#ffb3a8;font:30px Inter}
+.chart .axis{stroke:var(--mist);stroke-width:2}
+.callouts .big{font-size:44px;margin-bottom:46px;max-width:520px}.callouts b{font-family:'Space Grotesk';font-size:96px;color:var(--amber);display:block;line-height:1}
+/* s4 */
+.quote{font-family:'Space Grotesk';font-size:170px;line-height:1;margin:10px 0 20px;color:var(--amber)}
+.quote cite{display:block;font:italic 36px Inter;color:var(--mist);margin-top:18px}
+.emp{display:grid;grid-template-columns:1fr 1fr;gap:22px 40px;max-width:1500px;margin-top:40px}
+.emp .t{background:rgba(255,255,255,.07);border-left:6px solid var(--amber);padding:18px 26px;border-radius:10px}
+/* s5 */
+.pov{font-family:'Space Grotesk';font-weight:700;font-size:92px;line-height:1.18;margin-top:60px}
+.pov span{display:block}.pov span:last-child{color:var(--amber)}
+/* s6 */
+.funnel{display:flex;gap:22px;align-items:flex-end}
+.funnel div{background:rgba(255,255,255,.1);border-radius:16px;padding:20px 26px;text-align:center;min-width:220px}
+.funnel div:nth-child(1){height:300px}.funnel div:nth-child(2){height:270px}.funnel div:nth-child(3){height:240px}.funnel div:nth-child(4){height:210px}.funnel .win{height:180px;background:var(--amber);color:var(--navy)}
+.funnel b{display:block;font-family:'Space Grotesk';font-size:90px;line-height:1}.funnel span{font-size:32px}
+.venn{position:absolute;right:120px;bottom:110px;width:520px;height:460px}
+.venn .c{position:absolute;width:300px;height:300px;border-radius:50%;border:5px solid var(--paper);display:grid;place-items:center;background:rgba(255,255,255,.05)}
+.venn .c span{font-size:30px;font-weight:700;position:absolute}
+.venn .c1{left:0;top:0}.venn .c1 span{top:60px;left:50px}
+.venn .c2{right:0;top:0}.venn .c2 span{top:60px;right:50px}
+.venn .c3{left:110px;top:170px}.venn .c3 span{bottom:44px}
+.venn .dash{border-style:dashed;border-color:var(--amber)}
+.venn .tag{position:absolute;left:-30px;bottom:-62px;margin:0;font-size:30px;color:var(--navy);background:var(--amber);padding:6px 18px;border-radius:30px;font-weight:700}
+/* s7 */
+.cmp{display:grid;grid-template-columns:1fr 120px 1fr;align-items:center;gap:20px;margin-top:30px}
+.cmp .col{background:rgba(11,20,40,.45);border-radius:24px;padding:46px 52px;min-height:420px}
+.cmp .col.hi{background:var(--paper);color:var(--navy)}
+.cmp h3{font-size:56px;margin-bottom:34px;color:var(--amber)}.cmp .hi h3{color:var(--blue)}
+.cmp .t{font-size:44px;margin-bottom:26px}
+.arrow{font-size:120px;text-align:center;color:var(--amber)}
+/* s8 */
+.bgvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,40,.94) 0%,rgba(11,20,40,.82) 45%,rgba(11,20,40,.25) 100%)}
+#s8 h2,#s8 .steps{position:relative}
+.steps{list-style:none;padding:0;margin:0;max-width:880px}
+.steps li{font-size:40px;padding:16px 24px;margin-bottom:16px;border-radius:14px;background:rgba(255,255,255,.07);opacity:.45;transition:all .4s}
+.steps li b{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--amber);color:var(--navy);margin-right:18px;font-family:'Space Grotesk'}
+.steps li.on{opacity:1;background:rgba(242,169,59,.18);transform:translateX(10px)}
+.phone{position:absolute;right:150px;top:110px;width:440px;height:860px;border-radius:46px;border:12px solid #0B1428;background:#0B1428;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
+.phone img.crop{object-position:0 14%}
+.phone img.photo{object-position:center}
+.phone img.on{opacity:1}
+/* s9 */
+.row9{display:grid;grid-template-columns:1.15fr 1fr;gap:80px;align-items:start}
+.hbars div{display:grid;grid-template-columns:270px 1fr 60px;align-items:center;gap:20px;margin-bottom:26px}
+.hbars span{font-size:34px}.hbars b{font-size:40px;font-family:'Space Grotesk'}
+.hbars i{display:block;height:58px;width:calc(var(--v)/4*100%);background:var(--navy);border-radius:8px}
+.hbars i.a{background:var(--amber)}
+.experts .t{background:#fff;border-radius:18px;padding:30px 36px;margin-bottom:28px;box-shadow:0 10px 30px rgba(20,33,61,.12);font-size:40px}
+.experts b{color:var(--blue);display:block}
+/* s10 */
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:44px;margin-top:20px}
+.card{background:#fff;border-radius:24px;padding:44px;box-shadow:0 14px 40px rgba(20,33,61,.12);border-top:12px solid var(--amber);min-height:400px}
+.card h3{color:var(--blue);margin-bottom:30px}.card .t{font-size:42px}.card .t span{color:var(--amber);font-weight:700}
+/* s11 */
+.ask{font-family:'Space Grotesk';font-weight:700;font-size:80px;margin:0 0 60px;color:var(--blue)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.metrics div{background:var(--navy);color:var(--paper);border-radius:24px;padding:40px 44px;min-height:300px}
+.metrics b{font-family:'Space Grotesk';font-size:96px;color:var(--amber);display:block;line-height:1;margin-bottom:24px}
+.metrics .t{font-size:42px}
+/* s12 */
+.qrrow{display:grid;grid-template-columns:520px 1fr;gap:90px;align-items:center}
+.qrbox{background:#fff;padding:26px;border-radius:24px;box-shadow:0 14px 40px rgba(20,33,61,.18)}
+.qrbox img{display:block;width:100%}
+.li{font-size:48px;margin-bottom:26px}.li::before{content:'●';color:var(--amber);margin-right:18px}
+.url{font-size:34px;font-weight:700;color:var(--blue);margin-top:30px;word-break:break-all}
+.lema{position:absolute;left:120px;bottom:70px;margin:0;font-family:'Space Grotesk';font-weight:700;font-size:56px;color:var(--navy)}
+/* respaldo */
+.rtag{font-size:28px;color:var(--blue);font-weight:700;margin:0 0 6px;letter-spacing:.06em;text-transform:uppercase}
+.rh{font-size:64px;margin-bottom:30px}
+.rt{width:100%;border-collapse:collapse;font-size:29px;line-height:1.25}
+.rt th{background:var(--navy);color:#fff;text-align:left;padding:12px 18px}
+.rt td{padding:12px 18px;border-bottom:2px solid var(--mist);vertical-align:top}
+.rt.small{font-size:28px}
+.rnote{font-size:28px;color:#3c475c;margin-top:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.rl{font-size:30px;line-height:1.35;padding-left:34px}.rl li{margin-bottom:16px}
+.refs{font-size:28px;line-height:1.35;padding-left:30px}.refs li{margin-bottom:12px}
+.vidwrap video{width:1300px;border-radius:16px;display:block}
+.evo{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;height:700px}
+.evo img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:12px}
+a{color:var(--blue)} .nowrap{white-space:nowrap}
+/* barra de luz (progreso) */
+#light{position:absolute;left:0;right:0;bottom:0;height:12px;background:rgba(255,255,255,.08);z-index:5}
+#light i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1F4E9E,#F2A93B);box-shadow:0 0 24px #F2A93B;transition:width .6s ease}
+/* paneles */
+#notesPanel{position:fixed;left:0;right:0;bottom:0;max-height:46vh;overflow:auto;background:rgba(11,20,40,.96);color:#F6F5F1;font:18px/1.45 Inter,Arial;padding:14px 22px;z-index:20;border-top:3px solid #F2A93B}
+.np-head{display:flex;gap:24px;align-items:baseline;margin-bottom:6px}#npTimer{font:700 28px 'Space Grotesk';color:#F2A93B}.np-meta{color:#C9D2E0}
+#indexPanel{position:fixed;inset:5vh 10vw;background:#F6F5F1;color:#14213D;z-index:21;padding:24px 32px;overflow:auto;border-radius:14px;font:18px Inter,Arial}
+#idxList{columns:2}#idxList a{display:block;padding:6px 0;color:#14213D;text-decoration:none;cursor:pointer}#idxList a:hover{color:#1F4E9E}
+#help{position:fixed;right:12px;bottom:18px;color:rgba(255,255,255,.55);font:13px Inter,Arial;z-index:9;transition:opacity 1s}
+@media (prefers-reduced-motion: reduce){.slide.active{animation:none}*{transition:none!important}}
+/* impresión / PDF: todas las diapositivas en su estado final */
+body.print{overflow:visible;background:#fff}
+body.print #viewport{position:static;display:block}
+body.print #stage{transform:none!important;height:auto;overflow:visible;background:none}
+body.print .slide{display:block;position:relative;width:1920px;height:1080px;break-after:page;animation:none}
+body.print #light,body.print #help{display:none}
+.srcrow{display:flex;gap:60px}.srcrow.abs{position:absolute;left:120px;bottom:52px}.srcrow .src{margin:0}
+.stats{margin-top:110px}.w6{max-width:none}.num{font-size:260px}
+.evo{height:600px}
+.evo{grid-template-rows:600px}.evo img{max-height:600px}
+</style></head>
+<body><div id="viewport"><div id="stage">
+<section class="slide main" id="s1" data-light="night" data-steps="2" data-title="Escena en vivo" data-n="1">
+  <div class="clockwrap"><div class="clock">7:02 <span>a. m.</span></div><div class="ring"></div></div>
+  <div class="dawnq"><h1 class="huge">¿A cuántos les ha pasado?</h1></div><aside class="notes"></aside></section>
+<section class="slide main" id="s2" data-light="night" data-steps="0" data-title="Dormimos poco y viajamos mucho" data-n="2">
+  <h2>Dormimos poco y viajamos mucho</h2>
+  <div class="stats">
+    <div class="stat"><div class="num">28.4 %</div><p class="t w6">adultos duermen<br>menos de 7 h</p><p class="src">Guerrero-Zúñiga et al., 2018</p></div>
+    <div class="stat"><div class="num">58.1 %</div><p class="t w6">viajes al trabajo<br>de 31 min a 2 h</p><p class="src">INEGI, 2018 · Valle de México</p></div>
+  </div><aside class="notes"></aside></section>
+<section class="slide main" id="s3" data-light="night" data-steps="0" data-title="Lo comprobamos en 7 entrevistas" data-n="3">
+  <h2>Lo comprobamos en 7 entrevistas</h2>
+  <div class="row3"><svg viewBox="0 0 1100 560" class="chart" role="img" aria-label="Horas de sueño por noche de las siete personas entrevistadas"><rect class="bar low" x="100" y="207.22222222222223" width="100" height="262.77777777777777" rx="6"/><text x="150" y="193.22222222222223" class="val">5–6</text><text x="150" y="514" class="lab">E1</text><rect class="bar low" x="250" y="183.33333333333337" width="100" height="286.66666666666663" rx="6"/><text x="300" y="169.33333333333337" class="val">~6</text><text x="300" y="514" class="lab">E2</text><rect class="bar low" x="400" y="231.11111111111111" width="100" height="238.88888888888889" rx="6"/><text x="450" y="217.11111111111111" class="val">~5</text><text x="450" y="514" class="lab">E3</text><rect class="bar ok" x="550" y="87.77777777777777" width="100" height="382.22222222222223" rx="6"/><text x="600" y="73.77777777777777" class="val">8</text><text x="600" y="514" class="lab">E4</text><rect class="bar low" x="700" y="250.22222222222223" width="100" height="219.77777777777777" rx="6"/><text x="750" y="236.22222222222223" class="val">~4.6</text><text x="750" y="514" class="lab">E5*</text><rect class="bar low" x="850" y="255" width="100" height="215" rx="6"/><text x="900" y="241" class="val">4.5</text><text x="900" y="514" class="lab">E6</text><rect class="bar low" x="1000" y="183.33333333333337" width="100" height="286.66666666666663" rx="6"/><text x="1050" y="169.33333333333337" class="val">6</text><text x="1050" y="514" class="lab">E7</text><line x1="60" x2="1090" y1="135.55555555555554" y2="135.55555555555554" class="ref"/><text x="1088" y="121.55555555555554" class="refl" text-anchor="end">7 h recomendadas</text><line x1="60" x2="1090" y1="470" y2="470" class="axis"/></svg>
+    <div class="callouts"><p class="t big"><b>6 de 7</b> duermen 6 h o menos</p><p class="t big"><b>4 de 7</b> tardan 1 h o más</p></div></div>
+  <div class="srcrow abs"><p class="src">Fuente: entrevistas del equipo, Fase 1</p><p class="src">*E5: 30–35 h por semana</p></div><aside class="notes"></aside></section>
+<section class="slide main" id="s4" data-light="night" data-steps="0" data-title="Sin lugar para recuperarse" data-n="4">
+  <h2>Sin lugar para recuperarse</h2>
+  <blockquote class="quote">«Me daría pena»<cite>Estudiante entrevistada</cite></blockquote>
+  <div class="emp"><p class="t"><b>Ve:</b> mesa, banca o coche</p><p class="t"><b>Siente:</b> pena e inseguridad</p><p class="t"><b>Teme:</b> que se le vaya el tiempo</p><p class="t"><b>Necesita:</b> privacidad y silencio</p></div>
+  <p class="src abs">Mapa de empatía del estudiante presencial (E5)</p><aside class="notes"></aside></section>
+<section class="slide main" id="s5" data-light="predawn" data-steps="0" data-title="Nuestro punto de vista" data-n="5">
+  <h2>Nuestro punto de vista</h2>
+  <p class="pov"><span>Necesitan recuperar energía</span><span>durante el día, en un lugar</span><span>tranquilo, privado y seguro.</span></p><aside class="notes"></aside></section>
+<section class="slide main" id="s6" data-light="predawn" data-steps="0" data-title="De 30 ideas a una" data-n="6">
+  <h2>De 30 ideas a una</h2>
+  <div class="funnel"><div><b>6</b><span>preguntas</span></div><div><b>30</b><span>ideas</span></div><div><b>13</b><span>soluciones</span></div><div><b>3</b><span>lupas</span></div><div class="win"><b>1</b><span>DreamPod</span></div></div>
+  <div class="venn"><div class="c c1"><span>Deseable</span></div><div class="c c2"><span>Factible</span></div><div class="c c3 dash"><span>Viable</span></div><p class="tag">Viabilidad: en validación</p></div><aside class="notes"></aside></section>
+<section class="slide main" id="s7" data-light="dawn" data-steps="0" data-title="Qué ya existe y qué cambia" data-n="7">
+  <h2>Qué ya existe y qué cambia</h2>
+  <div class="cmp"><div class="col"><h3>Ya existe</h3><p class="t">Aeropuerto CDMX, mínimo 2 h</p><p class="t">Campus en EE. UU.</p></div>
+  <div class="arrow">→</div>
+  <div class="col hi"><h3>DreamPod</h3><p class="t">Dentro de tu escuela</p><p class="t">15 o 30 min + limpieza</p></div></div>
+  <p class="src abs">Fuentes: Broschi, 2022; Shoen, 2026</p><aside class="notes"></aside></section>
+<section class="slide main" id="s8" data-light="dawn" data-steps="5" data-title="Así funciona DreamPod" data-n="8">
+  <video class="bgvid" src="assets/recorrido_corte.mp4" poster="assets/img/recorrido_poster.jpg" autoplay muted loop playsinline></video><div class="veil"></div>
+  <h2>Así funciona DreamPod</h2>
+  <ol class="steps">
+    <li data-k="1"><b>1</b> Ve el cupo</li><li data-k="2"><b>2</b> Reserva 15 o 30</li><li data-k="3"><b>3</b> Entra con tu código</li><li data-k="4"><b>4</b> Descansa; la luz te despierta</li><li data-k="5"><b>5</b> Limpieza de 5 min</li>
+  </ol>
+  <div class="phone"><img data-k="1" src="assets/img/app_cupo_sin_precio.png" alt="Cupo en vivo"><img data-k="2" src="assets/img/app_reserva.png" alt="Siesta de 15 o 30 min"><img data-k="3" src="assets/img/app_qr.jpg" alt="Código de entrada"><img data-k="4" class="photo" src="assets/img/capsula.jpg" alt="Cápsula"><img data-k="5" src="assets/img/app_confirmacion.png" alt="15 min más 5 de limpieza"></div><aside class="notes"></aside></section>
+<section class="slide main" id="s9" data-light="day" data-steps="0" data-title="Lo testeamos con 9 personas" data-n="9">
+  <h2>Lo testeamos con 9 personas</h2>
+  <div class="row9"><div class="hbars">
+    <div><span>Confianza</span><i style="--v:4"></i><b>4</b></div><div><span>Cercanía</span><i style="--v:3"></i><b>3</b></div><div><span>Disponibilidad</span><i style="--v:2"></i><b>2</b></div><div><span>Duración</span><i style="--v:1" class="a"></i><b>1</b></div><div><span>Datos</span><i style="--v:1" class="a"></i><b>1</b></div>
+  </div><div class="experts"><p class="t"><b>Ingeniero civil:</b> se puede construir</p><p class="t"><b>Ingeniero en sistemas:</b> cuidar los datos</p></div></div>
+  <p class="src abs">Focus group 9/dic: 3 estudiantes, 6 trabajadores</p><aside class="notes"></aside></section>
+<section class="slide main" id="s10" data-light="day" data-steps="0" data-title="Lo que cambiamos al escuchar" data-n="10">
+  <h2>Lo que cambiamos al escuchar</h2>
+  <div class="cards"><div class="card"><h3>Acceso</h3><p class="t">Cualquiera <span>→</span> correo institucional</p></div>
+  <div class="card"><h3>Siesta</h3><p class="t">20/40/60 <span>→</span> 15 o 30 + limpieza</p></div>
+  <div class="card"><h3>Lleno</h3><p class="t">Sin opción <span>→</span> lista de espera</p></div></div><aside class="notes"></aside></section>
+<section class="slide main" id="s11" data-light="day" data-steps="0" data-title="Un piloto de 4 cápsulas" data-n="11">
+  <h2>Un piloto de 4 cápsulas</h2>
+  <p class="ask">4 semanas en un campus aliado</p>
+  <div class="metrics"><div><b>1–10</b><p class="t">Energía antes y después</p></div><div><b>↺</b><p class="t">¿Quién regresa?</p></div><div><b>$</b><p class="t">¿Cuánto pagaría?</p></div></div><aside class="notes"></aside></section>
+<section class="slide main" id="s12" data-light="day" data-steps="0" data-title="Escanéalo y pruébalo tú" data-n="12">
+  <h2>Escanéalo y pruébalo tú</h2>
+  <div class="qrrow"><div class="qrbox"><img src="assets/qr.svg" alt="Código QR del sitio DreamPod"></div>
+  <div><p class="t li">Recorre el 3D</p><p class="t li">Reserva una siesta</p><p class="t li">Contesta en 1 minuto</p><p class="url">sitio por publicar</p></div></div>
+  <p class="lema">Descansa donde estás y sigue tu día.</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r1" data-light="paper" data-steps="0" data-title="R1 · Costos y mercado (estimación)" data-n="R1"><p class="rtag">Respaldo R1</p><h2 class="rh">Costos y mercado (estimación)</h2><table class="rt "><thead><tr><th>Referencia</th><th>Dato</th><th>Fuente</th></tr></thead><tbody><tr><td>Cápsula comercial</td><td>8,000 a 12,000 USD por unidad</td><td>Shoen (2026), Sleep Foundation</td></tr><tr><td>iZzZleep, aeropuerto CDMX</td><td>~$170 la hora, mínimo 2 h, para viajeros</td><td>Broschi (2022), Time Out México</td></tr><tr><td>Universidades de EE. UU.</td><td>Cápsulas en campus (p. ej., Arizona)</td><td>Investigación del equipo (fuentes)</td></tr><tr><td>Piloto: 4 cápsulas</td><td>Al menos $576,000 (supuesto $18 por USD)</td><td>Cálculo del equipo</td></tr><tr><td>A $50 por sesión</td><td>~11,520 sesiones solo para la inversión</td><td>Cálculo del equipo</td></tr><tr><td>Disposición de pago</td><td>Estudiantes $50 y $100; trabajadores $150; 3 suscripciones propuestas</td><td>Notas del focus group (1.ª parte)</td></tr><tr><td>Limpieza, permisos, renta</td><td>Por cotizar con el aliado del piloto</td><td>Siguiente paso</td></tr></tbody></table><p class="rnote">Referencia de mercado, no cotización. La viabilidad sigue «en parte, por validar».</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r2" data-light="paper" data-steps="0" data-title="R2 · Tres lupas y Venn honesto" data-n="R2"><p class="rtag">Respaldo R2</p><h2 class="rh">Tres lupas y Venn honesto</h2><table class="rt "><thead><tr><th>Lupa</th><th>DreamPod</th><th>Por qué</th></tr></thead><tbody><tr><td>Deseabilidad</td><td>Sí (2)</td><td>Entrevistas y focus group: nadie dijo que no le sirviera</td></tr><tr><td>Factibilidad</td><td>Sí (2)</td><td>Ingeniero civil: factible por materiales; app funcional</td></tr><tr><td>Viabilidad</td><td>En parte (1)</td><td>Costo y disposición de pago por validar</td></tr><tr><td>Total</td><td>5 de 6</td><td>Empate con otras 3; desempate por innovación (alta)</td></tr></tbody></table><p class="rnote">En el Venn, «en parte» no cuenta como cumplido: DreamPod queda en la intersección de deseable y factible, con viabilidad en validación.</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r3" data-light="paper" data-steps="0" data-title="R3 · Mapas de empatía por segmento" data-n="R3"><p class="rtag">Respaldo R3</p><h2 class="rh">Mapas de empatía por segmento</h2><div class="two"><table class="rt "><thead><tr><th>Estudiante presencial</th><th></th></tr></thead><tbody><tr><td>Ve</td><td>Mesas, salón, biblioteca o su carro</td></tr><tr><td>Dice</td><td>«Me daría pena» · «Que se me vaya el tiempo»</td></tr><tr><td>Hace</td><td>Duerme sobre las mesas o en el carro</td></tr><tr><td>Dolores</td><td>Inseguridad, frío, perder el tiempo, pena</td></tr><tr><td>Necesita</td><td>Silencio y privacidad</td></tr></tbody></table>
+  <table class="rt "><thead><tr><th>Trabajador de oficina</th><th></th></tr></thead><tbody><tr><td>Ve</td><td>El balcón del despacho</td></tr><tr><td>Dice</td><td>«Que se prolongaría la jornada laboral»</td></tr><tr><td>Hace</td><td>Descansa en su sala al llegar a casa</td></tr><tr><td>Dolores</td><td>Poco sueño y una hora de camino</td></tr><tr><td>Necesita</td><td>Silencio, comodidad y clima fresco</td></tr></tbody></table></div><p class="rnote">Fuente: 7 entrevistas de la Fase 1 (E4 y E5).</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r4" data-light="paper" data-steps="0" data-title="R4 · Participantes y limitaciones" data-n="R4"><p class="rtag">Respaldo R4</p><h2 class="rh">Participantes y limitaciones</h2><div class="two"><table class="rt "><thead><tr><th>Perfil</th><th>Quiénes</th></tr></thead><tbody><tr><td>3 estudiantes</td><td>2 de la EBC y 1 de Derecho que trabaja en un despacho</td></tr><tr><td>6 trabajadores</td><td>Ingeniero en sistemas, 2 ingenieros civiles, editor, enfermera y una invitada más</td></tr><tr><td>Fecha</td><td>9 de diciembre de 2026, por Zoom</td></tr></tbody></table>
+  <ul class="rl"><li>Varios invitados del focus group son familiares de integrantes del equipo.</li><li>Solo participaron tres estudiantes, aunque el usuario principal es el estudiante presencial.</li><li>La primera parte del focus group no quedó grabada (el archivo se dañó); de ella solo hay notas del equipo, y de ahí sale el rango de precio.</li></ul></div><aside class="notes"></aside></section>
+<section class="slide backup" id="r5" data-light="paper" data-steps="0" data-title="R5 · Citas de la transcripción (2.ª parte)" data-n="R5"><p class="rtag">Respaldo R5</p><h2 class="rh">Citas de la transcripción (2.ª parte)</h2><table class="rt "><thead><tr><th>Minuto</th><th>Lo que dijeron</th></tr></thead><tbody><tr><td>07:23–07:30</td><td>«Si pudiera estar dentro de la oficina sería muchísimo mejor»</td></tr><tr><td>08:39–09:08</td><td>¿Qué pasa si todos salen a la misma hora y ya no te toca cabina?</td></tr><tr><td>10:16–10:36</td><td>¿Cuánto tarda la sanitización? «Una persona tras otra… sería demasiado riesgoso»</td></tr><tr><td>12:24</td><td>«¿Realmente consideraron los 20 minutos?»</td></tr><tr><td>15:32–15:58</td><td>¿Están disponibles 24 horas o en un horario fijo?</td></tr><tr><td>21:30–21:42</td><td>Que lo afilien a empresas «y no les quiten la oportunidad de dormir» a quien lo necesita</td></tr></tbody></table><p class="rnote">Transcripción automática con Whisper, revisada por el equipo; citas corregidas solo en ortografía.</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r6" data-light="paper" data-steps="0" data-title="R6 · Panel de recepción" data-n="R6"><p class="rtag">Respaldo R6</p><h2 class="rh">Panel de recepción</h2><div class="vidwrap"><video src="assets/panel_recepcion.mp4" poster="assets/img/panel_poster.jpg" controls muted loop playsinline></video></div><p class="rnote">Libre, ocupada o en limpieza: la cápsula no se libera sin su limpieza. Datos de demostración. <a href="../recorrido/3d.html" target="_blank">Abrir recorrido 3D (día y noche)</a></p><aside class="notes"></aside></section>
+<section class="slide backup" id="r7" data-light="paper" data-steps="0" data-title="R7 · Plan del piloto" data-n="R7"><p class="rtag">Respaldo R7</p><h2 class="rh">Plan del piloto</h2><table class="rt "><thead><tr><th>Qué</th><th>Cómo</th></tr></thead><tbody><tr><td>Dónde y cuánto</td><td>4 cápsulas en un campus o empresa aliada, 4 semanas</td></tr><tr><td>Energía</td><td>Escala de 1 a 10 antes y después de cada siesta</td></tr><tr><td>Uso y regreso</td><td>Reservas por persona y cuántos regresan</td></tr><tr><td>Disposición de pago</td><td>Preguntada antes de mostrar el precio</td></tr><tr><td>Duración</td><td>Comparar 15 y 30 min; probar también 1 h</td></tr><tr><td>Suscripciones</td><td>4 h/semana · 8 h con 12 cafés · «descanso de oso» 12 h con café libre</td></tr><tr><td>Operación</td><td>Tiempo real de limpieza y ocupación en hora pico</td></tr><tr><td>Éxito (hipótesis)</td><td>Energía +2 en promedio; la mitad regresa; la mayoría paga $50 o más</td></tr></tbody></table><aside class="notes"></aside></section>
+<section class="slide backup" id="r8" data-light="paper" data-steps="0" data-title="R8 · Alternativas que atacan las causas" data-n="R8"><p class="rtag">Respaldo R8</p><h2 class="rh">Alternativas que atacan las causas</h2><table class="rt "><thead><tr><th>Tema de la lluvia de ideas</th><th>Idea</th><th>Estado</th></tr></thead><tbody><tr><td>Horarios</td><td>Horario escalonado</td><td>Propuesta sin prototipo</td></tr><tr><td>Traslados</td><td>Kit de viaje con alarma GPS</td><td>Propuesta sin prototipo</td></tr><tr><td>Hábitos</td><td>Ideas del tema «hábitos» de la Fase 3</td><td>No elegidas en las tres lupas</td></tr><tr><td>Espacios</td><td>DreamPod</td><td>Prototipo y focus group</td></tr></tbody></table><p class="rnote">Una cápsula no reemplaza dormir bien: atiende la recuperación durante el día. Las otras ideas dependen de la escuela, la empresa o el transporte.</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r9" data-light="paper" data-steps="0" data-title="R9 · Evolución del prototipo" data-n="R9"><p class="rtag">Respaldo R9</p><h2 class="rh">Evolución del prototipo</h2><div class="evo"><img src="assets/img/evolucion.png" alt="Evolución de los prototipos"><img src="assets/img/antes_despues_2.png" alt="Antes y después: siesta de 15 o 30 min"></div><p class="rnote">Boceto → versión digital → versión 2 después del focus group. <span class="nowrap">Imágenes: <a href="assets/img/fachada_dia.jpg" target="_blank">día</a> · <a href="assets/img/fachada_noche.jpg" target="_blank">noche</a></span></p><aside class="notes"></aside></section>
+<section class="slide backup" id="r10" data-light="paper" data-steps="0" data-title="R10 · Aportación de cada integrante" data-n="R10"><p class="rtag">Respaldo R10</p><h2 class="rh">Aportación de cada integrante</h2><table class="rt small"><thead><tr><th>Integrante</th><th>Aportación al proyecto</th></tr></thead><tbody><tr><td><b>Salvador Padilla Endoqui</b></td><td>Modelado 3D y renderizado en Blender (espacio, cápsula, video y recorrido 3D de día y de noche); diseño con herramientas como AutoCAD y herramientas propias de Samsung; diseño web (app de reservas, presentación interactiva y sitio público del QR); uso de buscadores, navegadores y herramientas de IA; aportación de ideas para el tema principal; presenta el pitch.</td></tr><tr><td><b>Matteo Salazar Guerra</b></td><td>Aportó el tema principal; fue uno de los cruciales para la innovación y la propuesta principal de DreamPod. Crucial en la participación de personas, tanto para las entrevistas como para la validación de ideas; investigó y consiguió a los participantes.</td></tr><tr><td><b>Oswaldo Josué Colmenero Soria</b></td><td>Crucial para recordar temas, entender mejor las soluciones propuestas y aterrizarlas. Su aportación con integrantes en el focus group fue de mucha ayuda por las aportaciones de los invitados.</td></tr><tr><td><b>Mauricio Ortiz Cruz</b></td><td>Aportó la investigación inicial y la investigación de costos; ayudó en la validación de propuestas y en la creación de ideas.</td></tr><tr><td><b>Jared Romero Sánchez</b></td><td>Aportó investigaciones; colaboró para entrevistar a las personas, en la lluvia de ideas y en la innovación; preparó las preguntas. Presentó la retroalimentación de la sesión 19.</td></tr></tbody></table><aside class="notes"></aside></section>
+<section class="slide backup" id="r11" data-light="paper" data-steps="0" data-title="R11 · Declaración de uso de IA" data-n="R11"><p class="rtag">Respaldo R11</p><h2 class="rh">Declaración de uso de IA</h2><table class="rt small"><thead><tr><th>Uso</th><th></th><th>Cómo</th></tr></thead><tbody><tr><td>Lluvia de ideas</td><td>—</td><td>No se usó</td></tr><tr><td>Estructura</td><td>X</td><td>Revisión contra listas de cotejo y lineamientos</td></tr><tr><td>Investigación</td><td>X</td><td>Verificar autores, fechas y datos de fuentes; el equipo investigó costos, participantes y preguntas</td></tr><tr><td>Redacción</td><td>X</td><td>Ortografía, gramática y claridad</td></tr><tr><td>Formato y estilo</td><td>X</td><td>Formato definido por el equipo; la IA ayudó a aplicarlo</td></tr><tr><td>Programación</td><td>X</td><td>Presentación HTML, app de demostración, gráficas</td></tr><tr><td>Otro</td><td>X</td><td>Whisper (revisado); orientación en Blender; evaluación del pitch</td></tr></tbody></table><p class="rnote">Claude y Claude Code (Anthropic). Las decisiones son del equipo. Certificamos que la información es verídica.</p><aside class="notes"></aside></section>
+<section class="slide backup" id="r12" data-light="paper" data-steps="0" data-title="R12 · Referencias" data-n="R12"><p class="rtag">Respaldo R12</p><h2 class="rh">Referencias</h2><ul class="refs">
+  <li>Brooks, A., y Lack, L. (2006). A brief afternoon nap following nocturnal sleep restriction. <i>Sleep, 29</i>(6), 831-840.</li>
+  <li>Guerrero-Zúñiga, S., et al. (2018). Prevalencia de síntomas de sueño y riesgo de apnea obstructiva del sueño en México. <i>Salud Pública de México, 60</i>(3), 347-355.</li>
+  <li>INEGI. (2018). <i>Encuesta Origen-Destino en Hogares de la ZMVM (EOD) 2017</i>.</li>
+  <li>Shoen, S. (2026). <i>Nap pods</i>. Sleep Foundation.</li>
+  <li>Broschi, R. (2022). <i>Pasa una noche en el Aeropuerto de la CDMX dentro de una cápsula futurista</i>. Time Out México.</li>
+  <li>Hasso Plattner Institute of Design at Stanford. (s. f.). <i>Mini guía: una introducción al Design Thinking</i>.</li>
+  <li>Prieto, C. (2023). <i>Emprendimiento, innovación y liderazgo</i>. Hachette. · Schnarch, A. (s. f.). <i>Creatividad e innovación</i>. Alfaomega.</li></ul><p class="rnote">Lista completa con URL y DOI en el informe ejecutivo (E6).</p><aside class="notes"></aside></section>
+<div id="light"><i></i></div>
+</div></div>
+<div id="notesPanel" hidden><div class="np-head"><b id="npTitle"></b><span id="npTimer">0:00</span><span class="np-meta">Meta: 4:30 · N cierra</span></div><div id="npBody"></div></div>
+<div id="indexPanel" hidden><h3>Índice <small>(I cierra · R respaldo)</small></h3><div id="idxList"></div></div>
+<div id="help">→ / espacio avanzar · N notas · R respaldo · I índice · M silencio · F pantalla completa</div>
+<script>window.MAIN_COUNT=12;(function(){
+  const stage=document.getElementById('stage');
+  const slides=[...document.querySelectorAll('.slide')];
+  const MAIN=window.MAIN_COUNT;
+  const params=new URLSearchParams(location.search);
+  let cur=0, step=0, muted=false, lastMain=0, t0=null, ctx=null, alarmDone=false;
+  function fit(){ if(document.body.classList.contains('print'))return; const s=Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform='scale('+s+')'; }
+  addEventListener('resize',fit);
+  function steps(i){ return +slides[i].dataset.steps||0; }
+  function applyStep(el,k){
+    el.classList.remove('step1','step2','step3','step4','step5'); if(k>0) el.classList.add('step'+k);
+    el.querySelectorAll('[data-k]').forEach(n=>n.classList.toggle('on', +n.dataset.k===Math.max(1,k)));
+  }
+  function show(i,k){
+    cur=Math.max(0,Math.min(slides.length-1,i)); step=k||0;
+    slides.forEach((s,j)=>s.classList.toggle('active',j===cur));
+    const el=slides[cur]; applyStep(el,step);
+    el.querySelectorAll('video').forEach(v=>{ v.muted=true; const p=v.play&&v.play(); if(p&&p.catch)p.catch(()=>{}); });
+    slides.forEach((s,j)=>{ if(j!==cur) s.querySelectorAll('video').forEach(v=>v.pause()); });
+    if(cur<MAIN) lastMain=cur;
+    const prog = cur<MAIN ? (cur+ (steps(cur)? step/steps(cur):1))/MAIN : 1;
+    document.querySelector('#light i').style.width=(prog*100)+'%';
+    document.getElementById('light').style.display = cur<MAIN ? '' : 'none';
+    history.replaceState(null,'','#'+el.id+(step?'.'+step:''));
+    renderNotes();
+  }
+  function next(){ if(t0===null) t0=Date.now(); if(step<steps(cur)){ step++; if(slides[cur].id==='s1'&&step===1) alarm(); applyStep(slides[cur],step); show(cur,step); } else show(cur+1,0); }
+  function prev(){ if(step>0){ show(cur,step-1); } else if(cur>0){ show(cur-1, steps(cur-1)); } }
+  // alarma suave de 2 s (sintetizada: no necesita archivo ni internet)
+  function alarm(){ if(muted||alarmDone) return; alarmDone=true; try{ ctx=ctx||new (window.AudioContext||window.webkitAudioContext)(); const now=ctx.currentTime;
+    [0,.5,1,1.5].forEach((d,i)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=[660,880,660,990][i];
+      g.gain.setValueAtTime(0,now+d); g.gain.linearRampToValueAtTime(.18,now+d+.05); g.gain.exponentialRampToValueAtTime(.001,now+d+.45);
+      o.connect(g).connect(ctx.destination); o.start(now+d); o.stop(now+d+.5); }); }catch(e){} }
+  // notas con cronómetro
+  const np=document.getElementById('notesPanel');
+  function renderNotes(){ if(np.hidden) return; document.getElementById('npTitle').textContent=slides[cur].dataset.n+' · '+slides[cur].dataset.title; document.getElementById('npBody').innerHTML=slides[cur].querySelector('.notes').innerHTML||'<p>(sin notas)</p>'; }
+  setInterval(()=>{ if(t0===null) return; const s=Math.floor((Date.now()-t0)/1000); const el=document.getElementById('npTimer'); el.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); el.style.color = s>285?'#ff8a7a':'#F2A93B'; },500);
+  // índice
+  const ip=document.getElementById('indexPanel');
+  document.getElementById('idxList').innerHTML=slides.map((s,j)=>'<a data-j="'+j+'">'+s.dataset.n+' · '+s.dataset.title+'</a>').join('');
+  ip.addEventListener('click',e=>{ const a=e.target.closest('a'); if(a){ ip.hidden=true; show(+a.dataset.j,0); } });
+  addEventListener('keydown',e=>{
+    const k=e.key;
+    if(['ArrowRight','PageDown',' ','Enter'].includes(k)){ e.preventDefault(); next(); }
+    else if(['ArrowLeft','PageUp','Backspace'].includes(k)){ e.preventDefault(); prev(); }
+    else if(k==='Home') show(0,0); else if(k==='End') show(MAIN-1,0);
+    else if(k==='n'||k==='N'){ np.hidden=!np.hidden; renderNotes(); }
+    else if(k==='i'||k==='I'){ ip.hidden=!ip.hidden; }
+    else if(k==='r'||k==='R'){ if(cur<MAIN) show(MAIN,0); else show(lastMain,0); }
+    else if(k==='m'||k==='M'){ muted=!muted; if(ctx) (muted?ctx.suspend():ctx.resume()); }
+    else if(k==='f'||k==='F'){ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }
+    document.getElementById('help').style.opacity=0;
+  });
+  stage.addEventListener('click',e=>{ if(e.target.closest('a,video,#indexPanel')) return; next(); });
+  if(params.get('print')==='1'){
+    document.body.classList.add('print');
+    slides.forEach(s=>{ s.classList.add('active'); applyStep(s, steps(slides.indexOf(s))); s.querySelectorAll('video').forEach(v=>{ const img=document.createElement('img'); img.src=v.getAttribute('poster'); img.className=v.className; img.style.cssText=v.getAttribute('style')||''; if(!v.className) img.style.width='1300px'; v.replaceWith(img); }); });
+    return;
+  }
+  const h=location.hash.slice(1).split('.'); const j=slides.findIndex(s=>s.id===h[0]);
+  fit(); show(j>=0?j:0, +(h[1]||0));
+})();
+</script></body></html>
